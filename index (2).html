@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Titanfall Mods</title>
+<meta name="claude:search" content="A community mod hub for Titanfall 2. Browse a searchable list of popular Northstar mods copied from Thunderstore, each linking to its page, plus a searchable Icepick mods section fed by forks of the icepick-mods GitHub repo, an Icepick install button and a three-step install guide. Styled like a pilot loadout screen with a HUD targeting reticle. Similar to Nexus Mods or Thunderstore for one game.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Chakra+Petch:wght@500;700&display=swap">
+<style>
+:root{--bg:#ece6d6;--panel:#f6f2e6;--line:#cdc5ae;--ink:#141a1f;--muted:#56626b;--hud:#0a6d80;--go:#d9560f;--go-ink:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161b;--panel:#182129;--line:#2a3743;--ink:#e9e4d4;--muted:#93a1ac;--hud:#5fd4e6;--go:#ff7a2f;--go-ink:#1a0d04}}
+:root[data-theme="dark"]{--bg:#10161b;--panel:#182129;--line:#2a3743;--ink:#e9e4d4;--muted:#93a1ac;--hud:#5fd4e6;--go:#ff7a2f;--go-ink:#1a0d04}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Barlow,"Helvetica Neue",Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3{font-family:"Chakra Petch","Arial Narrow",Arial,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hud);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font:700 20px "Chakra Petch",Arial,sans-serif;text-decoration:none;letter-spacing:.02em}
+.logo span{color:var(--hud)}
+nav a{margin-left:22px;text-decoration:none;color:var(--muted);font-weight:500}
+nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;padding:64px 0 56px}
+.hero h1{font-size:clamp(44px,8vw,88px);font-weight:700;letter-spacing:-.01em}
+.hero p{max-width:46ch;color:var(--muted);font-size:19px;margin:20px 0 28px}
+.btn{display:inline-block;background:var(--go);color:var(--go-ink);font:700 16px "Chakra Petch",Arial,sans-serif;padding:13px 24px;text-decoration:none;border:0;cursor:pointer;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.btn:hover{filter:brightness(1.08)}
+.ghost{background:none;color:var(--ink);margin-left:6px;box-shadow:inset 0 0 0 2px var(--line);clip-path:none}
+.reticle{width:100%;max-width:360px;justify-self:center;color:var(--hud)}
+.reticle .spin{transform-origin:200px 200px;animation:lock 1.6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lock{from{transform:rotate(-120deg) scale(1.25);opacity:0}to{transform:none;opacity:1}}
+.readout{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel)}
+.readout .wrap{display:flex;flex-wrap:wrap;gap:12px 48px;padding-top:16px;padding-bottom:16px}
+.readout b{font:700 22px "Chakra Petch",Arial,sans-serif;color:var(--hud);margin-right:8px}
+.readout span{color:var(--muted)}
+section{padding:64px 0 8px}
+h2{font-size:clamp(30px,5vw,44px);margin-bottom:8px}
+.lead{color:var(--muted);max-width:56ch;margin:0 0 24px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:8px}
+input[type=search]{flex:1 1 220px;min-width:0;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:11px 14px;font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:none;color:var(--ink);border:1px solid var(--line);padding:9px 16px;font:500 15px Barlow,Arial,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--hud);border-color:var(--hud);color:var(--bg)}
+.count{color:var(--muted);margin:14px 0 6px;font-size:15px}
+.row{display:grid;grid-template-columns:1fr 120px 130px 120px;gap:16px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row h3{font-size:21px;margin-bottom:3px}
+.row p{margin:0;color:var(--muted);font-size:16px}
+.tag{font-weight:500;color:var(--hud)}
+.tag small{display:block;color:var(--muted);font-size:13px;font-weight:400}
+.cat{color:var(--muted);font-size:15px}
+.row .btn{padding:9px 14px;font-size:14px;text-align:center}
+.empty{padding:32px 0;color:var(--muted)}
+.empty p{margin:0 0 16px;max-width:56ch}
+.by{margin-top:4px;font-size:14px;color:var(--muted)}
+.more{margin:28px 0 0}
+.more .ghost{margin-left:0}
+.loaders{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:36px}
+.loader{background:var(--panel);border-left:4px solid var(--hud);padding:22px}
+.loader h3{font-size:24px;margin-bottom:6px}
+.loader p{margin:0;color:var(--muted)}
+.loader .btn{margin-top:18px}
+.loader small{display:block;margin-top:10px;color:var(--muted);font-size:14px}
+ol{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:0}
+ol li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;padding:18px 0;border-top:1px solid var(--line)}
+ol li::before{content:counter(s);font:700 34px "Chakra Petch",Arial,sans-serif;color:var(--hud);line-height:1}
+ol h3{font-size:21px;margin-bottom:4px}
+ol p{margin:0;color:var(--muted);max-width:60ch}
+footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 36px;color:var(--muted);font-size:15px}
+footer p{margin:0 0 8px;max-width:70ch}
+@media (max-width:760px){
+.hero{grid-template-columns:1fr;padding-top:36px}
+.reticle{max-width:220px;order:-1;justify-self:start}
+.row{grid-template-columns:1fr auto;gap:6px 12px}
+.row>div:first-child{grid-column:1/-1}
+.row .btn{grid-column:1/-1}
+.loaders{grid-template-columns:1fr}
+nav a{margin-left:14px}
+}
+@media (prefers-reduced-motion:reduce){.reticle .spin{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#top">Titanfall<span>Mods</span></a>
+<nav><a href="#mods">Northstar</a><a href="#icepick">Icepick</a><a href="#install">Install</a></nav>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+<div>
+<h1>Mods for the Frontier</h1>
+<p>Browse community mods for Titanfall 2, from viewmodel fixes to custom gauntlets. Pick a loader, drop in a mod, and drop in.</p>
+<a class="btn" href="#mods">Browse mods</a><a class="btn ghost" href="#install">Install guide</a>
+</div>
+<svg class="reticle" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="3" role="img" aria-label="Targeting reticle">
+<g class="spin">
+<circle cx="200" cy="200" r="150" stroke-dasharray="6 10" opacity=".55"/>
+<circle cx="200" cy="200" r="104"/>
+<path d="M200 20v56M200 324v56M20 200h56M324 200h56" stroke-width="5"/>
+<path d="M70 120l-30-30M330 120l30-30M70 280l-30 30M330 280l30 30" opacity=".6"/>
+</g>
+<circle cx="200" cy="200" r="7" fill="currentColor"/>
+<path d="M150 200h-24M250 200h24M200 150v-24M200 250v24" stroke-width="2"/>
+</svg>
+</div>
+
+<div class="readout"><div class="wrap">
+<div><b id="n">0</b><span>mods listed</span></div>
+<div><b>2,175</b><span>mods on the Northstar Thunderstore</span></div>
+<div><b>Free</b><span>and community made</span></div>
+</div></div>
+
+<section id="mods"><div class="wrap">
+<h2>Northstar mods</h2>
+<p class="lead">The most downloaded Northstar mods from Thunderstore. Every mod here needs the Northstar loader. Search by name or author, or filter by category.</p>
+<div class="tools">
+<input type="search" id="q" placeholder="Search mods" aria-label="Search mods">
+<div class="chips" id="chips"></div>
+</div>
+<div class="count" id="count" aria-live="polite"></div>
+<div id="list"></div>
+<p class="more"><a class="btn ghost" href="https://thunderstore.io/c/northstar/?ordering=most-downloaded" target="_blank" rel="noopener noreferrer">Browse all 2,175 mods on Thunderstore</a></p>
+</div></section>
+
+<section id="icepick"><div class="wrap">
+<h2>Icepick mods</h2>
+<p class="lead">Singleplayer mods for Icepick, pulled from forks of the icepick-mods repo on GitHub. Search by name, description or owner.</p>
+<div class="tools"><input type="search" id="fq" placeholder="Search Icepick mods" aria-label="Search Icepick mods"></div>
+<div class="count" id="fcount" aria-live="polite"></div>
+<div id="flist"></div>
+<p class="more"><a class="btn ghost" href="https://github.com/burgerkayson-collab/icepick-mods/forks" target="_blank" rel="noopener noreferrer">View all forks on GitHub</a></p>
+</div></section>
+
+<section id="install"><div class="wrap">
+<h2>Install a mod</h2>
+<p class="lead">Mods need a loader. Pick the one for the way you play.</p>
+<div class="loaders">
+<div class="loader"><h3>Northstar</h3><p>The client for multiplayer and custom servers. Most gameplay, visual and audio mods use it.</p></div>
+<div class="loader"><h3>Icepick</h3><p>The injector for singleplayer. Use it for campaign mods and custom gauntlet maps.</p><a class="btn" href="https://github.com/burgerkayson-collab/Titanfall-2-Icepick" target="_blank" rel="noopener noreferrer">Install Icepick</a><small>Opens the fixed launcher on GitHub.</small></div>
+</div>
+<ol>
+<li><div><h3>Install the loader</h3><p>Download Northstar from its official page, or get Icepick with the Install Icepick button above, and follow the setup. Both are open source, so you can read the code first.</p></div></li>
+<li><div><h3>Add the mod</h3><p>For Northstar, open the mod’s Thunderstore page and install it with a mod manager such as r2modman or Gale. For Icepick, drop the mod’s zip onto the Icepick launcher. Each mod page lists any other mods it needs.</p></div></li>
+<li><div><h3>Launch and check</h3><p>Start the game through the loader and look for the mod in its mod list. Turn it on, then load a match or a level.</p></div></li>
+</ol>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<p>Mod listings come from the Titanfall 2: Northstar community on Thunderstore and were copied on December 15, 2026. Download counts and rankings change, so open a mod’s page for the latest. Icepick mods are read live from forks of the icepick-mods repo on GitHub.</p>
+<p>Titanfall Mods is a fan-made community site. It isn’t affiliated with Respawn Entertainment or Electronic Arts. Titanfall is a trademark of Electronic Arts.</p>
+</div></footer>
+
+<script>
+var RAW=[
+["Customisable Reticles Framework","Creamy_jpg","Framework","85K","Framework for custom reticles with sway and recoil correction."],
+["HUDRevamp","EladNLG","HUD","71K","Revamps the HUD. Now re-revamped."],
+["ClientKillCallback","S2Mods","Framework","61K","A dependency and resource for other mods."],
+["Titanframework","The_Peepeepoopoo_man","Framework","50K","A custom Titan framework."],
+["SpeedometerV2","S2Mods","HUD","39K","A customisable speedometer with ModSettings support."],
+["GlitchOverhaul","S2Mods","Maps","38K","A visual-only overhaul of Glitch."],
+["HaloAnnouncer","Capt_Diqhedd","Audio","33K","Adds the Halo announcer to your game."],
+["Night City","Rwyn","Maps","33K","A Cyberpunk 2077 themed, visual-only mod for Angel City."],
+["Speedometer","Team036","HUD","29K","Brings the singleplayer speedometer to multiplayer."],
+["Grunt Mode","VoyageDB_Modding_Home","Gameplay","28K","Turns you into a Grunt."],
+["Complete Reposition","Dubaser","Gameplay","26K","Different positions for all weapons and more."],
+["Attrition Extended","VoyageDB_Modding_Home","Gameplay","26K","Puts more Titans in the battle."],
+["MoblinArchon","GalacticMoblin","Gameplay","21K","Adds the Archon Titan, based on cut content."],
+["WargamesOverhaul","S2Mods","Maps","21K","A client-side, visual-only overhaul of Wargames with kill-reactive walls."],
+["KraberPrimrose","S2Mods","Skins","21K","A client-side Kraber skin that reacts to your kills."],
+["Depth Of Field And Bloom Remover","HatMann","Visual","20K","Turns off depth of field and bloom. Supports custom commands."],
+["MW2022 M4 FJX","HK560","Skins","20K","The MW2022 M4 FJX with its original animations, scope and sounds."],
+["maps plus","cat_or_not","Gameplay","19K","Makes maps more interactable."],
+["WeaponLaser","Avalar","Gameplay","19K","Adds lasers in several colors and sizes to most pilot weapons."],
+["Team Loadout Viewer","Khalmee","HUD","18K","Shows everyone’s loadouts next to their names on the scoreboard."],
+["DinorushBrute4","Dinorush","Gameplay","18K","Adds the Brute4 Titan, based on cut content."],
+["Goofy Ahh Soundpack","theNon","Audio","18K","A joke pack that replaces a handful of in-game sounds. Turn the volume down."],
+["Attrition Extended Overhaul","SoftSleeper","Gameplay","17K","Attrition Extended with a few gameplay tweaks."],
+["MastiffKillReactiveSkin","S2Mods","Skins","16K","Replaces the base camo with a skin that has customisable kill effects."],
+["MRVNShakeIt","MochiDoesVR","Visual","16K","Replaces the MRVN dropship animations with a dance."],
+["Perfect Scopes","Dubaser","Gameplay","16K","Improves weapon position when aiming for the original weapons."],
+["EnhancedMenuMod","taskinoz","HUD","15K","Adds more settings, such as extra keybinds and HUD options, plus a cleaner interface."],
+["ChaykaUPW","TeamRTRD","Skins","15K","Replaces the Elite Wingman with the SLAB Piercer from Ultrakill, with new audio."],
+["R97 AVALANCHE","Creamy_jpg","Skins","15K","An Apex Legends Avalanche skin for the R97."],
+["BT 7274","Oltrex","Skins","14K","A BT-7274 skin by Oltrex."],
+["VanillaPlus","NachosChipeados","Framework","14K","Loads client-side mods on Vanilla servers. Read its install notes first."],
+["RemoveSunFlares","adventure","Visual","14K","Removes sun flares."],
+["Middlenade","DINOTICK","Gameplay","14K","Throwing a frag grenade sticks up the middle finger."]
+];
+var MODS=RAW.map(function(r){return{n:r[0],a:r[1],c:r[2],dl:r[3],d:r[4]}});
+var cats=["All","Gameplay","HUD","Maps","Skins","Visual","Audio","Framework"],cur="All";
+var chips=document.getElementById("chips"),list=document.getElementById("list"),q=document.getElementById("q"),count=document.getElementById("count");
+document.getElementById("n").textContent=MODS.length;
+cats.forEach(function(c){var b=document.createElement("button");b.className="chip";b.type="button";b.textContent=c;b.setAttribute("aria-pressed",c===cur);
+b.onclick=function(){cur=c;[].forEach.call(chips.children,function(x){x.setAttribute("aria-pressed",x===b)});render()};chips.appendChild(b)});
+function el(t,cls,txt){var e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function render(){
+var s=q.value.trim().toLowerCase();
+var r=MODS.filter(function(m){return (cur==="All"||m.c===cur)&&(!s||(m.n+" "+m.d+" "+m.a).toLowerCase().indexOf(s)>-1)});
+list.textContent="";
+count.textContent=r.length+(r.length===1?" mod":" mods");
+if(!r.length){list.appendChild(el("div","empty","No mods match. Clear the search or pick another category."));return}
+r.forEach(function(m){
+var row=el("div","row"),a=el("div");
+a.appendChild(el("h3",null,m.n));a.appendChild(el("p",null,m.d));a.appendChild(el("div","by","by "+m.a));
+var g=el("a","btn","View mod");g.href="https://thunderstore.io/c/northstar/p/"+m.a+"/"+m.n.replace(/ /g,"_")+"/";g.target="_blank";g.rel="noopener noreferrer";
+row.appendChild(a);var t=el("div","tag",m.c);t.appendChild(el("small",null,"Needs Northstar"));row.appendChild(t);row.appendChild(el("div","cat",m.dl+" downloads"));row.appendChild(g);
+list.appendChild(row)})}
+var FORKS=[],state="loading";
+fetch("https://api.github.com/repos/burgerkayson-collab/icepick-mods/forks?per_page=100&sort=newest")
+.then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+.then(function(d){FORKS=d.map(function(f){return{n:f.name,a:f.owner.login,d:f.description,s:f.stargazers_count}});state="ok";frender()})
+.catch(function(){state="error";frender()});
+var FORK_URL="https://github.com/burgerkayson-collab/icepick-mods/fork";
+var fq=document.getElementById("fq"),flist=document.getElementById("flist"),fcount=document.getElementById("fcount");
+function frender(){
+var s=fq.value.trim().toLowerCase();
+var r=FORKS.filter(function(m){return !s||(m.n+" "+m.d+" "+m.a).toLowerCase().indexOf(s)>-1});
+flist.textContent="";
+fcount.textContent=r.length+(r.length===1?" mod":" mods");
+if(!r.length){
+var e=el("div","empty");
+if(state==="loading"){e.textContent="Loading Icepick mods from GitHub."}
+else if(state==="error"){e.textContent="Couldn’t load Icepick mods from GitHub right now. Try again later, or open the forks page on GitHub."}
+else if(FORKS.length){e.textContent="No mods match. Clear the search to see them all."}
+else{e.appendChild(el("p",null,"No Icepick mods yet. A mod shows up here when someone forks the icepick-mods repo on GitHub and adds their mod to it."));
+var f=el("a","btn","Fork the repo");f.href=FORK_URL;f.target="_blank";f.rel="noopener noreferrer";e.appendChild(f)}
+flist.appendChild(e);return}
+r.forEach(function(m){
+var row=el("div","row"),a=el("div");
+a.appendChild(el("h3",null,m.n));a.appendChild(el("p",null,m.d||"No description."));a.appendChild(el("div","by","by "+m.a));
+var t=el("div","tag","Singleplayer");t.appendChild(el("small",null,"Needs Icepick"));
+var g=el("a","btn","View repo");g.href="https://github.com/"+m.a+"/"+m.n;g.target="_blank";g.rel="noopener noreferrer";
+row.appendChild(a);row.appendChild(t);row.appendChild(el("div","cat",m.s+" stars"));row.appendChild(g);
+flist.appendChild(row)})}
+fq.addEventListener("input",frender);frender();
+q.addEventListener("input",render);render();
+</script>
+</body>
+</html>
